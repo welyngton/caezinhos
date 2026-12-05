@@ -1,0 +1,62 @@
+:host { display: block; }
+
+.caixa {
+  height: 100%;
+  padding: 18px;
+  border-radius: 20px;
+  background: #211710;
+  border: 1px solid #3a2a1c;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  scroll-margin-top: 90px;
+}
+
+header { display: flex; align-items: center; gap: 8px; }
+h2 { margin: 0; font-size: 1.1rem; flex: 1; color: #fff4e6; }
+h3 { margin: 16px 0 6px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fbbf24; }
+.numero { font-weight: 800; color: #f59e0b; }
+.etiqueta { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #3a2614; color: #fcd9a8; white-space: nowrap; }
+.descricao { margin: 6px 0 12px; color: #d9c3a8; font-size: 0.9rem; line-height: 1.45; }
+
+/* Área da demonstração: verde-água claro, para o caramelo (e os pretinhos) aparecerem bem */
+.palco {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 15%, #f3fbf8, #cdeee5);
+  color: #2b1a10; /* texto escuro dentro das demos */
+  border: 2px solid #3f2c1b;
+}
+.demos { display: flex; width: 100%; height: 100%; }
+.demos.empilhadas { flex-direction: column; }
+.demo { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+
+.acoes { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; z-index: 5; }
+.acoes button {
+  width: 28px; height: 28px; border-radius: 50%; border: none; background: #211710cc; color: #fff; cursor: pointer; font-size: 14px;
+}
+.desligado { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #5b4636; }
+.ligar { padding: 10px 18px; border: none; border-radius: 999px; background: #d97706; color: #fff; font-weight: 700; cursor: pointer; }
+
+/* Botões de pelagem */
+.pelagens { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.amostra {
+  width: 26px; height: 26px; border-radius: 50%; cursor: pointer; padding: 0;
+  border: 2px solid #3f2c1b;
+  background: linear-gradient(135deg, var(--c1) 0 55%, var(--c2) 55% 100%);
+}
+.amostra.ativa { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.seletor { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-size: 16px; }
+.seletor input { width: 28px; height: 26px; border: none; padding: 0; background: none; cursor: pointer; }
+.limpar { border: none; background: none; color: #fbbf24; cursor: pointer; text-decoration: underline; font: inherit; font-size: 0.8rem; }
+
+/* Tabela de parâmetros */
+.tabela-rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; color: #eadbc8; }
+th { text-align: left; color: #fbbf24; font-weight: 600; border-bottom: 2px solid #3a2a1c; padding: 4px 6px; }
+td { border-bottom: 1px solid #2e2116; padding: 5px 6px; vertical-align: top; }
+td code { background: #2e2116; color: #fcd34d; padding: 1px 5px; border-radius: 4px; font-size: 0.76rem; white-space: nowrap; }
+td code.tipo { color: #5eead4; white-space: normal; }
+
+details { margin-top: 12px; }
+summary { cursor: pointer; font-weight: 600; color: #fcd9a8; margin-bottom: 8px; }
+summary code { background: #2e2116; padding: 1px 5px; border-radius: 4px; }

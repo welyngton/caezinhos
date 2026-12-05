@@ -1,0 +1,84 @@
+<article class="caixa" [id]="exemplo().id">
+  <header>
+    <span class="numero">#{{ numero() }}</span>
+    <h2>{{ exemplo().titulo }}</h2>
+    <span class="etiqueta">{{ exemplo().categoria }}</span>
+  </header>
+  <p class="descricao">{{ exemplo().descricao }}</p>
+
+  <!-- Demonstração ao vivo -->
+  <div class="palco" [style.height.px]="exemplo().altura ?? 230">
+    @if (mostrarDemo()) {
+      @for (v of [versao()]; track v) {
+        <div class="demos" [class.empilhadas]="exemplo().empilhar">
+          @for (entradas of demos(); track $index) {
+            <div class="demo">
+              <ng-container *ngComponentOutlet="exemplo().componente; inputs: entradas" />
+            </div>
+          }
+        </div>
+      }
+    } @else {
+      <div class="desligado">
+        <button type="button" class="ligar" (click)="ligado.set(true)">▶ Soltar na página</button>
+        <small>Este cãozinho anda pela página inteira, fora da caixa.</small>
+      </div>
+    }
+    <div class="acoes">
+      @if (exemplo().alternavel && ligado()) {
+        <button type="button" (click)="ligado.set(false)" title="Desligar">⏹</button>
+      }
+      <button type="button" (click)="versao.set(versao() + 1)" title="Reiniciar a animação">↻</button>
+    </div>
+  </div>
+
+  <!-- Troca de pelagem ao vivo -->
+  @if (temPelagem()) {
+    <div class="pelagens" role="group" aria-label="Trocar pelagem">
+      @for (op of opcoesPelagem; track op.nome) {
+        <button type="button" class="amostra" [class.ativa]="pelagemEscolhida() === op.nome && !corEscolhida()"
+                [title]="op.rotulo" [attr.aria-label]="op.rotulo" (click)="escolherPelagem(op.nome)"
+                [style.--c1]="op.cor" [style.--c2]="op.padrao === 'liso' ? op.cor : op.detalhe"></button>
+      }
+      <label class="seletor" title="Cor personalizada">
+        🎨<input type="color" [value]="corEscolhida() || '#d98c3a'" (input)="escolherCor($event)" />
+      </label>
+      @if (pelagemEscolhida() || corEscolhida()) {
+        <button type="button" class="limpar" (click)="limparCores()">limpar</button>
+      }
+    </div>
+  }
+
+  <!-- Parâmetros (inputs) do componente -->
+  @if (codigo()?.parametros?.length) {
+    <h3>Parâmetros</h3>
+    <div class="tabela-rolagem">
+      <table>
+        <thead>
+          <tr><th>Input</th><th>Tipo</th><th>Padrão</th><th>O que faz</th></tr>
+        </thead>
+        <tbody>
+          @for (p of codigo()!.parametros; track p.nome) {
+            <tr>
+              <td><code>{{ p.nome }}</code></td>
+              <td><code class="tipo">{{ p.tipo }}</code></td>
+              <td><code>{{ p.padrao }}</code></td>
+              <td>{{ p.descricao }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Código -->
+  <h3>Como usar</h3>
+  <app-bloco-codigo [codigo]="exemplo().uso" linguagem="html" titulo="template.html" [alturaMax]="200" />
+
+  @if (codigo(); as c) {
+    <details open>
+      <summary>Ver código do componente <code>{{ exemplo().arquivo }}</code></summary>
+      <app-bloco-codigo [codigo]="c.fonte" [titulo]="c.pasta + '/' + exemplo().arquivo" [alturaMax]="360" />
+    </details>
+  }
+</article>

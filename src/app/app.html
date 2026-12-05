@@ -1,0 +1,44 @@
+<header class="topo">
+  <a class="irmao" href="https://welyngton.github.io/gatinhos/" title="Site irmão: Gatinhos Animados">🐈 Ver os Gatinhos Animados →</a>
+  <div class="faixa-corrida">
+    <app-matilha pelagemMae="caramelo" [tamanho]="84" [filhotes]="4" [pxPorSegundo]="55" />
+  </div>
+  <div class="titulo">
+    <app-olhos-seguem-mouse pelagem="caramelo" [tamanho]="96" />
+    <div>
+      <h1>Cãezinhos <span>Animados</span></h1>
+      <p>
+        {{ exemplos.length }} exemplos de animações de cachorrinhos em pixel art feitas com <strong>Angular</strong>.
+        Cão-guia para acessibilidade, cão de guarda para segurança, farejador para busca, bolinha, comandos (senta, deita, rola, finge de morto…)
+        e o vira-lata caramelo como estrela. Os movimentos seguem as fotos de cães reais de Muybridge.
+      </p>
+    </div>
+  </div>
+</header>
+
+<nav class="filtros" aria-label="Filtrar por categoria">
+  <button type="button" [class.ativo]="filtro() === null" (click)="filtro.set(null)">
+    Todos <span>{{ exemplos.length }}</span>
+  </button>
+  @for (c of categorias; track c) {
+    <button type="button" [class.ativo]="filtro() === c" (click)="filtro.set(c)">
+      {{ c }} <span>{{ contar(c) }}</span>
+    </button>
+  }
+</nav>
+
+<main class="grade">
+  @for (e of visiveis(); track e.id) {
+    <app-caixa-exemplo [exemplo]="e" [numero]="exemplos.indexOf(e) + 1" />
+  }
+</main>
+
+<footer>
+  <p>
+    Todos os cãezinhos são desenhos originais em pixel art. Os movimentos foram estudados nas fotos de Eadweard Muybridge
+    (<em>Animal Locomotion</em>, 1887, domínio público). Código em
+    <a href="https://github.com/welyngton/caezinhos" target="_blank" rel="noopener">github.com/welyngton/caezinhos</a>.
+  </p>
+  <p>Gosta de gatos também? Visite o site irmão <a href="https://welyngton.github.io/gatinhos/">🐈 Gatinhos Animados</a>.</p>
+  <p>Feito com 🧡 e Angular.</p>
+</footer>
